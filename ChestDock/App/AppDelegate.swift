@@ -11,6 +11,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let store = ChestStore.shared
         store.refreshDockTile()
 
+        // Initialize Finder extension config sync listener early so startup handshakes are answered immediately.
+        _ = FinderConfigSyncService.shared
+
         // Observe menu bar icon preference
         store.$config
             .map(\.showMenuBarIcon)
@@ -28,14 +31,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Handle files/applications dragged onto the ChestDock icon in the macOS Dock
-    func application(_ sender: NSApplication, openFiles filenames: [String]) {
-        let urls = filenames.map { URL(fileURLWithPath: $0) }
-        guard !urls.isEmpty else { return }
-        ChestStore.shared.addItems(from: urls)
-        // Show bubble briefly to confirm addition
-        BubblePanelController.shared.showFromDock()
-        sender.reply(toOpenOrPrint: .success)
+    /// Handle custom chestdock:// Finder actions silently and preserve drag-onto-Dock file imports.
+    func application(_ application: NSApplication, open urls: [URL]) {
+        var droppedFileURLs: [URL] = []
+
+        for url in urls {
+            if url.scheme?.lowercased() == FinderBridgeConstants.urlScheme {
+                _ = FinderActionRouter.shared.handle(url: url)
+            } else if url.isFileURL {
+                droppedFileURLs.append(url)
+            }
+        }
+
+        if !droppedFileURLs.isEmpty {
+            ChestStore.shared.addItems(from: droppedFileURLs)
+            BubblePanelController.shared.showFromDock()
+        }
     }
 
     /// Invoked whenever the user clicks the ChestDock icon in the macOS Dock.

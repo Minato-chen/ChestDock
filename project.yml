@@ -10,7 +10,7 @@ settings:
   base:
     SWIFT_VERSION: "5.9"
     MACOSX_DEPLOYMENT_TARGET: "14.0"
-    MARKETING_VERSION: "1.0.0"
+    MARKETING_VERSION: "1.2.0"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_HARDENED_RUNTIME: NO
     ENABLE_APP_SANDBOX: NO
@@ -18,6 +18,28 @@ settings:
     CODE_SIGN_STYLE: Automatic
 
 targets:
+  ChestDockFinderSync:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: ChestDockFinderSync
+        excludes:
+          - "Info.plist"
+          - "ChestDockFinderSync.entitlements"
+      - path: ChestDock/FinderShared
+    dependencies:
+      - sdk: FinderSync.framework
+      - sdk: AppKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.chestdock.app.FinderSync
+        PRODUCT_NAME: ChestDockFinderSync
+        INFOPLIST_FILE: ChestDockFinderSync/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ChestDockFinderSync/ChestDockFinderSync.entitlements
+        ENABLE_APP_SANDBOX: YES
+        ENABLE_PREVIEWS: NO
+        SKIP_INSTALL: YES
+
   ChestDock:
     type: application
     platform: macOS
@@ -26,6 +48,13 @@ targets:
         excludes:
           - "Resources/Info.plist"
           - "Resources/ChestDock.entitlements"
+          - "Resources/FileTemplates"
+      - path: ChestDock/Resources/FileTemplates
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - target: ChestDockFinderSync
+        embed: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.chestdock.app

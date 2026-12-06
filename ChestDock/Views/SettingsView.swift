@@ -26,6 +26,11 @@ struct SettingsView: View {
                     Label("快捷键", systemImage: "keyboard")
                 }
 
+            FinderSettingsTab()
+                .tabItem {
+                    Label("访达右键", systemImage: "folder.badge.plus")
+                }
+
             ExtensionsAndPermissionsTab(store: store)
                 .tabItem {
                     Label("扩展与权限", systemImage: "lock.shield")

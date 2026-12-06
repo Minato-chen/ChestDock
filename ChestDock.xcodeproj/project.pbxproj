@@ -8,52 +8,128 @@
 
 /* Begin PBXBuildFile section */
 		000F5F23F568416D69AC21BD /* AppCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AB8ABDA2A188C523A92E39C /* AppCategory.swift */; };
+		106BB5E0C0EBD60139D74C27 /* FinderActionRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60539A023368ACCF7F280C34 /* FinderActionRouter.swift */; };
+		12AEEDC5108ECC7BC27152CC /* FinderMenuConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AC65F2E055AF363F9CD1C8 /* FinderMenuConfig.swift */; };
 		17B714C94011DB8F46FA22E1 /* BubblePanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CB259A455092478780FF24 /* BubblePanel.swift */; };
+		23D1FA96D3636631C3FEA7DD /* FinderBridgeContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = B247BDFFCA5D00F47619A57A /* FinderBridgeContract.swift */; };
+		24E312013F03620890FCCAFF /* ChestDockFinderSync.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6DBE96729F275DBA7121FFFC /* ChestDockFinderSync.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		25FC860083867E44EE382E24 /* ChestDockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E759A46F57A3B51130A2C0 /* ChestDockApp.swift */; };
 		35D043F6B0FC65451DFB9198 /* DockTileRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79F1A80D9DAF367DBF9F890 /* DockTileRenderer.swift */; };
 		3B6768B8619C1DA72B6EF3DD /* GridConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3145674D04C75F82AFE2DC22 /* GridConfig.swift */; };
+		3BAA6BC2C966B203E9A2BCC6 /* FinderExtensionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BAD6F34D0453D202A5A0D73 /* FinderExtensionManager.swift */; };
 		4CC7BF1848084C1918D451D2 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF2653DA8BB68C312D1472B2 /* SettingsView.swift */; };
+		4EB666BC5B6EA99F5F7B22DB /* FinderBridgeContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = B247BDFFCA5D00F47619A57A /* FinderBridgeContract.swift */; };
 		52593C6CE2CA6A5D1883B4FC /* BubblePanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 935FFB55B4ED06E927540C74 /* BubblePanelController.swift */; };
 		616D9CF7DACDAB830C0DA6AD /* DockLocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6C56DA54AAE338592BE5A9 /* DockLocator.swift */; };
+		66F6FC755F445D182F22D538 /* FinderMenuConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15AC65F2E055AF363F9CD1C8 /* FinderMenuConfig.swift */; };
 		7302BAF11F1EE04E5A31BBB6 /* DockItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E354EA5BBB627F65B4B64016 /* DockItem.swift */; };
 		75DE6EBF3BCD242DCD149655 /* PagedAppGridView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6B30CDB1A9C726EF088E350 /* PagedAppGridView.swift */; };
+		7BB5CBEF5CF49A427B421442 /* FinderOpenWithService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 043C26DF2967D6AA3895B856 /* FinderOpenWithService.swift */; };
 		8BDCFFA9DEE815E23A6D9FAD /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68543742CE880A156BDAF8FA /* UpdateChecker.swift */; };
+		8C35732D749F6E1889BB6523 /* FinderNewFileService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9711D066EC39B2149E05FCA3 /* FinderNewFileService.swift */; };
+		8D889DA7DF11AD8FA17A651E /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7EF821CA1688AF757347A888 /* AppKit.framework */; };
 		90EFD7A5841AC7295DA021E9 /* AppIconItemView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9538CF19D0EEB37682A42616 /* AppIconItemView.swift */; };
+		9938EA679E0A0743A477ADB4 /* FinderSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47E96C88C2402BAE42335B60 /* FinderSettingsView.swift */; };
 		9ADBE53093CF6D63252F71FD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 53B915612BE9F60AC6BEC08E /* Assets.xcassets */; };
 		9D5949556A719FD9810B51AB /* BubbleShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = E29CDD1BAF78AF554D9D5349 /* BubbleShape.swift */; };
+		A00DCDB6A0DACB81DD22D5E1 /* FinderSync.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D92AAC285E8D926C1B79ABA9 /* FinderSync.framework */; };
+		B132977F379786001D88BD37 /* FinderSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CD1E175D035A73383B84E57 /* FinderSync.swift */; };
 		C49B2E72C81CA03E3F46F86B /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 144548C229CC2BCA2687118F /* SettingsWindowController.swift */; };
 		C901CA9BE76FEB2070492E29 /* CategoryTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83BF76B02C7ABB12352D2A81 /* CategoryTabBar.swift */; };
 		CBCE14FFD45DE4DA6284A8F2 /* ChestStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5DD590643384D6977575E2D /* ChestStore.swift */; };
+		CBEA6B74A95CCBD5B16F1A3B /* FileTemplates in Resources */ = {isa = PBXBuildFile; fileRef = E981CF6EBCE64C756E5E7B70 /* FileTemplates */; };
 		E705E060130DA4D9141428D4 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46960B96CC9AABE363F53541 /* AppDelegate.swift */; };
 		F329C91904D281A513005202 /* AutoLaunchManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B1F586F2231D9E699CFC461 /* AutoLaunchManager.swift */; };
+		F638BC3836A0A126CC64DBC7 /* FinderConfigSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D870123ED97921D7C858DD02 /* FinderConfigSyncService.swift */; };
 		F9E204EFD33781B07D6D7A95 /* BubbleContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6C36CBD8D7922D209023BF /* BubbleContentView.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		020A7420825EE253F84B6A03 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E25440D3151178219C39B7BA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 42D72A97513583EB2BE03F21;
+			remoteInfo = ChestDockFinderSync;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3EE93CE76289B03F807C0AF5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				24E312013F03620890FCCAFF /* ChestDockFinderSync.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		043C26DF2967D6AA3895B856 /* FinderOpenWithService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderOpenWithService.swift; sourceTree = "<group>"; };
 		0E6C36CBD8D7922D209023BF /* BubbleContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleContentView.swift; sourceTree = "<group>"; };
 		144548C229CC2BCA2687118F /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		15AC65F2E055AF363F9CD1C8 /* FinderMenuConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderMenuConfig.swift; sourceTree = "<group>"; };
 		2A7A4EAC6C5C806A474AF2BF /* ChestDock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChestDock.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2B6C56DA54AAE338592BE5A9 /* DockLocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockLocator.swift; sourceTree = "<group>"; };
 		3145674D04C75F82AFE2DC22 /* GridConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GridConfig.swift; sourceTree = "<group>"; };
 		46960B96CC9AABE363F53541 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		47E96C88C2402BAE42335B60 /* FinderSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderSettingsView.swift; sourceTree = "<group>"; };
+		4BAD6F34D0453D202A5A0D73 /* FinderExtensionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderExtensionManager.swift; sourceTree = "<group>"; };
 		53B915612BE9F60AC6BEC08E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5B1F586F2231D9E699CFC461 /* AutoLaunchManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoLaunchManager.swift; sourceTree = "<group>"; };
+		60539A023368ACCF7F280C34 /* FinderActionRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderActionRouter.swift; sourceTree = "<group>"; };
 		68543742CE880A156BDAF8FA /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		6DBE96729F275DBA7121FFFC /* ChestDockFinderSync.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ChestDockFinderSync.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		7EF821CA1688AF757347A888 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
 		83BF76B02C7ABB12352D2A81 /* CategoryTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryTabBar.swift; sourceTree = "<group>"; };
 		8AB8ABDA2A188C523A92E39C /* AppCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCategory.swift; sourceTree = "<group>"; };
+		8CD1E175D035A73383B84E57 /* FinderSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderSync.swift; sourceTree = "<group>"; };
 		935FFB55B4ED06E927540C74 /* BubblePanelController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePanelController.swift; sourceTree = "<group>"; };
 		9538CF19D0EEB37682A42616 /* AppIconItemView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIconItemView.swift; sourceTree = "<group>"; };
+		9711D066EC39B2149E05FCA3 /* FinderNewFileService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderNewFileService.swift; sourceTree = "<group>"; };
 		A1CB259A455092478780FF24 /* BubblePanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubblePanel.swift; sourceTree = "<group>"; };
 		A79F1A80D9DAF367DBF9F890 /* DockTileRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockTileRenderer.swift; sourceTree = "<group>"; };
+		B247BDFFCA5D00F47619A57A /* FinderBridgeContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderBridgeContract.swift; sourceTree = "<group>"; };
 		B5DD590643384D6977575E2D /* ChestStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChestStore.swift; sourceTree = "<group>"; };
+		D870123ED97921D7C858DD02 /* FinderConfigSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FinderConfigSyncService.swift; sourceTree = "<group>"; };
+		D92AAC285E8D926C1B79ABA9 /* FinderSync.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FinderSync.framework; path = System/Library/Frameworks/FinderSync.framework; sourceTree = SDKROOT; };
 		DF2653DA8BB68C312D1472B2 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E29CDD1BAF78AF554D9D5349 /* BubbleShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BubbleShape.swift; sourceTree = "<group>"; };
 		E354EA5BBB627F65B4B64016 /* DockItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockItem.swift; sourceTree = "<group>"; };
 		E6B30CDB1A9C726EF088E350 /* PagedAppGridView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PagedAppGridView.swift; sourceTree = "<group>"; };
+		E981CF6EBCE64C756E5E7B70 /* FileTemplates */ = {isa = PBXFileReference; lastKnownFileType = folder; name = FileTemplates; path = ChestDock/Resources/FileTemplates; sourceTree = SOURCE_ROOT; };
 		F5E759A46F57A3B51130A2C0 /* ChestDockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChestDockApp.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFrameworksBuildPhase section */
+		84011811EF3114B9BC59E69C /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A00DCDB6A0DACB81DD22D5E1 /* FinderSync.framework in Frameworks */,
+				8D889DA7DF11AD8FA17A651E /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
 /* Begin PBXGroup section */
+		0664C6553083DC6C275CD071 /* Finder */ = {
+			isa = PBXGroup;
+			children = (
+				60539A023368ACCF7F280C34 /* FinderActionRouter.swift */,
+				D870123ED97921D7C858DD02 /* FinderConfigSyncService.swift */,
+				4BAD6F34D0453D202A5A0D73 /* FinderExtensionManager.swift */,
+				9711D066EC39B2149E05FCA3 /* FinderNewFileService.swift */,
+				043C26DF2967D6AA3895B856 /* FinderOpenWithService.swift */,
+			);
+			path = Finder;
+			sourceTree = "<group>";
+		};
 		1155218851005F78D11C3E7A /* Services */ = {
 			isa = PBXGroup;
 			children = (
@@ -61,14 +137,26 @@
 				2B6C56DA54AAE338592BE5A9 /* DockLocator.swift */,
 				A79F1A80D9DAF367DBF9F890 /* DockTileRenderer.swift */,
 				68543742CE880A156BDAF8FA /* UpdateChecker.swift */,
+				0664C6553083DC6C275CD071 /* Finder */,
 			);
 			path = Services;
+			sourceTree = "<group>";
+		};
+		289139DA5FA343CF76F0E90D /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				7EF821CA1688AF757347A888 /* AppKit.framework */,
+				D92AAC285E8D926C1B79ABA9 /* FinderSync.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 		340C1C5BCD39E6082E0BD4C7 = {
 			isa = PBXGroup;
 			children = (
 				8B234FBC97FC2700345E1AC0 /* ChestDock */,
+				75A7F101543B771F6C7C1BA0 /* ChestDockFinderSync */,
+				289139DA5FA343CF76F0E90D /* Frameworks */,
 				99CF9C839EB1C28CF13C00B1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -82,10 +170,19 @@
 			path = App;
 			sourceTree = "<group>";
 		};
+		75A7F101543B771F6C7C1BA0 /* ChestDockFinderSync */ = {
+			isa = PBXGroup;
+			children = (
+				8CD1E175D035A73383B84E57 /* FinderSync.swift */,
+			);
+			path = ChestDockFinderSync;
+			sourceTree = "<group>";
+		};
 		8B234FBC97FC2700345E1AC0 /* ChestDock */ = {
 			isa = PBXGroup;
 			children = (
 				70FBB8AD1B712342073EC463 /* App */,
+				BD14086128D5C891000A2D63 /* FinderShared */,
 				BB58F1A7B1C9D0818EBC8D1A /* Models */,
 				BA3399ABEA5F9DF4D33C9A7E /* Resources */,
 				1155218851005F78D11C3E7A /* Services */,
@@ -99,6 +196,7 @@
 			isa = PBXGroup;
 			children = (
 				2A7A4EAC6C5C806A474AF2BF /* ChestDock.app */,
+				6DBE96729F275DBA7121FFFC /* ChestDockFinderSync.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -107,6 +205,7 @@
 			isa = PBXGroup;
 			children = (
 				53B915612BE9F60AC6BEC08E /* Assets.xcassets */,
+				E981CF6EBCE64C756E5E7B70 /* FileTemplates */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -122,6 +221,15 @@
 			path = Models;
 			sourceTree = "<group>";
 		};
+		BD14086128D5C891000A2D63 /* FinderShared */ = {
+			isa = PBXGroup;
+			children = (
+				B247BDFFCA5D00F47619A57A /* FinderBridgeContract.swift */,
+				15AC65F2E055AF363F9CD1C8 /* FinderMenuConfig.swift */,
+			);
+			path = FinderShared;
+			sourceTree = "<group>";
+		};
 		E506E3211A01BE81E0F3D825 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -129,6 +237,7 @@
 				0E6C36CBD8D7922D209023BF /* BubbleContentView.swift */,
 				E29CDD1BAF78AF554D9D5349 /* BubbleShape.swift */,
 				83BF76B02C7ABB12352D2A81 /* CategoryTabBar.swift */,
+				47E96C88C2402BAE42335B60 /* FinderSettingsView.swift */,
 				E6B30CDB1A9C726EF088E350 /* PagedAppGridView.swift */,
 				DF2653DA8BB68C312D1472B2 /* SettingsView.swift */,
 				144548C229CC2BCA2687118F /* SettingsWindowController.swift */,
@@ -148,16 +257,36 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		42D72A97513583EB2BE03F21 /* ChestDockFinderSync */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3D2005FAC2BBEF8EAFA5FA8 /* Build configuration list for PBXNativeTarget "ChestDockFinderSync" */;
+			buildPhases = (
+				56BC6F1C7702AA743D64EC53 /* Sources */,
+				84011811EF3114B9BC59E69C /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChestDockFinderSync;
+			packageProductDependencies = (
+			);
+			productName = ChestDockFinderSync;
+			productReference = 6DBE96729F275DBA7121FFFC /* ChestDockFinderSync.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		A3FF573FC1001DBA122F332E /* ChestDock */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = CE2CF8259F84772203FE553E /* Build configuration list for PBXNativeTarget "ChestDock" */;
 			buildPhases = (
 				507AAAC56F069CBCC00AA8A8 /* Sources */,
 				995E67E9B97FB99579CC5C72 /* Resources */,
+				3EE93CE76289B03F807C0AF5 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				97AFB95A993131BECDD61CEB /* PBXTargetDependency */,
 			);
 			name = ChestDock;
 			packageProductDependencies = (
@@ -175,6 +304,9 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					42D72A97513583EB2BE03F21 = {
+						ProvisioningStyle = Automatic;
+					};
 					A3FF573FC1001DBA122F332E = {
 						ProvisioningStyle = Automatic;
 					};
@@ -194,6 +326,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
+				42D72A97513583EB2BE03F21 /* ChestDockFinderSync */,
 				A3FF573FC1001DBA122F332E /* ChestDock */,
 			);
 		};
@@ -205,6 +338,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				9ADBE53093CF6D63252F71FD /* Assets.xcassets in Resources */,
+				CBEA6B74A95CCBD5B16F1A3B /* FileTemplates in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -229,6 +363,14 @@
 				7302BAF11F1EE04E5A31BBB6 /* DockItem.swift in Sources */,
 				616D9CF7DACDAB830C0DA6AD /* DockLocator.swift in Sources */,
 				35D043F6B0FC65451DFB9198 /* DockTileRenderer.swift in Sources */,
+				106BB5E0C0EBD60139D74C27 /* FinderActionRouter.swift in Sources */,
+				23D1FA96D3636631C3FEA7DD /* FinderBridgeContract.swift in Sources */,
+				F638BC3836A0A126CC64DBC7 /* FinderConfigSyncService.swift in Sources */,
+				3BAA6BC2C966B203E9A2BCC6 /* FinderExtensionManager.swift in Sources */,
+				12AEEDC5108ECC7BC27152CC /* FinderMenuConfig.swift in Sources */,
+				8C35732D749F6E1889BB6523 /* FinderNewFileService.swift in Sources */,
+				7BB5CBEF5CF49A427B421442 /* FinderOpenWithService.swift in Sources */,
+				9938EA679E0A0743A477ADB4 /* FinderSettingsView.swift in Sources */,
 				3B6768B8619C1DA72B6EF3DD /* GridConfig.swift in Sources */,
 				75DE6EBF3BCD242DCD149655 /* PagedAppGridView.swift in Sources */,
 				4CC7BF1848084C1918D451D2 /* SettingsView.swift in Sources */,
@@ -237,7 +379,25 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		56BC6F1C7702AA743D64EC53 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EB666BC5B6EA99F5F7B22DB /* FinderBridgeContract.swift in Sources */,
+				66F6FC755F445D182F22D538 /* FinderMenuConfig.swift in Sources */,
+				B132977F379786001D88BD37 /* FinderSync.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		97AFB95A993131BECDD61CEB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 42D72A97513583EB2BE03F21 /* ChestDockFinderSync */;
+			targetProxy = 020A7420825EE253F84B6A03 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		06CCFA717186BE5A45810535 /* Release */ = {
@@ -291,7 +451,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -359,7 +519,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.1.1;
+				MARKETING_VERSION = 1.2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -368,6 +528,26 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		127A96B4C770251EBF857635 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ChestDockFinderSync/ChestDockFinderSync.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = NO;
+				INFOPLIST_FILE = ChestDockFinderSync/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chestdock.app.FinderSync;
+				PRODUCT_NAME = ChestDockFinderSync;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
 			};
 			name = Debug;
 		};
@@ -405,6 +585,26 @@
 			};
 			name = Release;
 		};
+		AE80D8A2D2D703378A033678 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ChestDockFinderSync/ChestDockFinderSync.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = NO;
+				INFOPLIST_FILE = ChestDockFinderSync/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.chestdock.app.FinderSync;
+				PRODUCT_NAME = ChestDockFinderSync;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -413,6 +613,15 @@
 			buildConfigurations = (
 				0ABD94CBB3D1B10AE3FD9B89 /* Debug */,
 				06CCFA717186BE5A45810535 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A3D2005FAC2BBEF8EAFA5FA8 /* Build configuration list for PBXNativeTarget "ChestDockFinderSync" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				127A96B4C770251EBF857635 /* Debug */,
+				AE80D8A2D2D703378A033678 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
