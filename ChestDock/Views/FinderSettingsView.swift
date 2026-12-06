@@ -75,7 +75,7 @@ struct FinderSettingsTab: View {
             Toggle("显示「新建文件」子菜单", isOn: $syncService.config.showNewFileMenu)
             Toggle("显示「其他应用打开」子菜单", isOn: $syncService.config.showOpenWithMenu)
 
-            Text("新建文件后会自动生成不重名文件（如 未命名.md）并在访达中高亮选中，按回车即可直接重命名，无需任何辅助功能权限。")
+            Text("新建文件后会自动在当前目录静默生成不重名文件（如 未命名.md），不弹出多余访达窗口，无需任何辅助功能权限。")
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }

@@ -31,7 +31,7 @@ struct FinderNewFileService {
     func createFile(
         template: FileTemplateItem,
         in directoryURL: URL,
-        revealInFinder: Bool = true
+        revealInFinder: Bool = false
     ) throws -> URL {
         let resolvedDir = try resolveDestinationDirectory(directoryURL)
         let baseName = defaultBaseName(for: template)

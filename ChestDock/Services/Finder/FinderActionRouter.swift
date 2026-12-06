@@ -34,7 +34,7 @@ final class FinderActionRouter {
 
             let dirURL = URL(fileURLWithPath: directoryPath)
             do {
-                let createdURL = try newFileService.createFile(template: template, in: dirURL, revealInFinder: true)
+                let createdURL = try newFileService.createFile(template: template, in: dirURL, revealInFinder: false)
                 NSLog("ChestDock FinderActionRouter: created file at %@", createdURL.path)
             } catch {
                 NSLog("ChestDock FinderActionRouter: failed to create file: %@", error.localizedDescription)
