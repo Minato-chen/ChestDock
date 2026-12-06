@@ -109,6 +109,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
+        if UpdateChecker.shared.hasUpdate, let latest = UpdateChecker.shared.latestVersion {
+            let updateItem = NSMenuItem(
+                title: "发现新版本 v\(latest) — 立即更新...",
+                action: #selector(handleOpenUpdateSettings),
+                keyEquivalent: ""
+            )
+            updateItem.target = self
+            menu.addItem(updateItem)
+        }
+
         let settingsItem = NSMenuItem(
             title: "ChestDock 设置...",
             action: #selector(handleOpenSettings),
@@ -198,6 +208,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         menu.addItem(.separator())
 
+        if UpdateChecker.shared.hasUpdate, let latest = UpdateChecker.shared.latestVersion {
+            let updateItem = NSMenuItem(
+                title: "发现新版本 v\(latest) — 立即更新...",
+                action: #selector(handleOpenUpdateSettings),
+                keyEquivalent: ""
+            )
+            updateItem.target = self
+            menu.addItem(updateItem)
+        }
+
         let settingsItem = NSMenuItem(
             title: "设置...",
             action: #selector(handleOpenSettings),
@@ -263,6 +283,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func handleOpenSettings() {
         SettingsWindowController.shared.showSettings()
+    }
+
+    @objc private func handleOpenUpdateSettings() {
+        SettingsWindowController.shared.showSettings(tab: .about)
     }
 
     @objc private func handleLaunchFromDockMenu(_ sender: NSMenuItem) {

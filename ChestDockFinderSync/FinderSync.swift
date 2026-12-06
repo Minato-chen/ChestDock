@@ -5,6 +5,11 @@ import UniformTypeIdentifiers
 @objc(FinderSync)
 final class FinderSync: FIFinderSync {
     private var menuConfig: FinderMenuConfig
+    // FinderSync serializes NSMenu across XPC and drops `representedObject` on callback items;
+    // keep the active menu's action payloads keyed by XPC-preserved `tag` (with `title` fallback).
+    private var pendingActionsByTag: [Int: FinderAction] = [:]
+    private var pendingNewFileByTitle: [String: FinderAction] = [:]
+    private var pendingOpenWithByTitle: [String: FinderAction] = [:]
 
     override init() {
         if let cachedJSON = UserDefaults.standard.string(forKey: FinderBridgeConstants.extensionCachedConfigKey),
@@ -99,20 +104,29 @@ final class FinderSync: FIFinderSync {
         let selectedURLs = controller.selectedItemURLs() ?? []
         let targetDirectory = resolveDirectoryForNewFile(targetedURL: targetedURL, selectedURLs: selectedURLs)
 
+        pendingActionsByTag.removeAll(keepingCapacity: true)
+        pendingNewFileByTitle.removeAll(keepingCapacity: true)
+        pendingOpenWithByTitle.removeAll(keepingCapacity: true)
+
         var topLevelItems: [NSMenuItem] = []
 
         if menuConfig.showNewFileMenu, let dir = targetDirectory {
             let enabledTemplates = menuConfig.templates.filter(\.isEnabled)
             if !enabledTemplates.isEmpty {
                 let newFileSubmenu = NSMenu(title: "新建文件")
-                for template in enabledTemplates {
+                for (index, template) in enabledTemplates.enumerated() {
+                    let tag = 1000 + index
+                    let action = FinderAction.newFile(templateId: template.id, directoryPath: dir.path)
+                    pendingActionsByTag[tag] = action
+                    pendingNewFileByTitle[template.displayName] = action
+
                     let item = NSMenuItem(
                         title: template.displayName,
                         action: #selector(handleNewFile(_:)),
                         keyEquivalent: ""
                     )
                     item.target = self
-                    item.representedObject = NewFileInvocation(templateId: template.id, directoryPath: dir.path)
+                    item.tag = tag
                     if menuConfig.showMenuIcons {
                         item.image = fileIcon(forExtension: template.fileExtension)
                     }
@@ -142,18 +156,24 @@ final class FinderSync: FIFinderSync {
 
                 if !installedApps.isEmpty {
                     let openWithSubmenu = NSMenu(title: "其他应用打开")
-                    for (app, appURL) in installedApps {
+                    for (index, entry) in installedApps.enumerated() {
+                        let (app, appURL) = entry
+                        let tag = 2000 + index
+                        let action = FinderAction.openWith(
+                            appId: app.id,
+                            targetPaths: resolvedTargets.map(\.path),
+                            fallbackDirectoryPath: targetedURL?.path
+                        )
+                        pendingActionsByTag[tag] = action
+                        pendingOpenWithByTitle[app.displayName] = action
+
                         let item = NSMenuItem(
                             title: app.displayName,
                             action: #selector(handleOpenWith(_:)),
                             keyEquivalent: ""
                         )
                         item.target = self
-                        item.representedObject = OpenWithInvocation(
-                            appId: app.id,
-                            targetPaths: resolvedTargets.map(\.path),
-                            fallbackDirectoryPath: targetedURL?.path
-                        )
+                        item.tag = tag
                         if menuConfig.showMenuIcons {
                             item.image = appIcon(at: appURL)
                         }
@@ -199,20 +219,22 @@ final class FinderSync: FIFinderSync {
 
     // MARK: - Actions
 
-    @objc private func handleNewFile(_ sender: NSMenuItem) {
-        guard let payload = sender.representedObject as? NewFileInvocation else { return }
-        dispatchToHostApp(.newFile(templateId: payload.templateId, directoryPath: payload.directoryPath))
+    @objc func handleNewFile(_ sender: AnyObject?) {
+        guard let menuItem = sender as? NSMenuItem else { return }
+        guard let action = pendingActionsByTag[menuItem.tag] ?? pendingNewFileByTitle[menuItem.title] else {
+            NSLog("ChestDockFinderSync: missing new-file payload for tag=%ld title=%@", menuItem.tag, menuItem.title)
+            return
+        }
+        dispatchToHostApp(action)
     }
 
-    @objc private func handleOpenWith(_ sender: NSMenuItem) {
-        guard let payload = sender.representedObject as? OpenWithInvocation else { return }
-        dispatchToHostApp(
-            .openWith(
-                appId: payload.appId,
-                targetPaths: payload.targetPaths,
-                fallbackDirectoryPath: payload.fallbackDirectoryPath
-            )
-        )
+    @objc func handleOpenWith(_ sender: AnyObject?) {
+        guard let menuItem = sender as? NSMenuItem else { return }
+        guard let action = pendingActionsByTag[menuItem.tag] ?? pendingOpenWithByTitle[menuItem.title] else {
+            NSLog("ChestDockFinderSync: missing open-with payload for tag=%ld title=%@", menuItem.tag, menuItem.title)
+            return
+        }
+        dispatchToHostApp(action)
     }
 
     private func dispatchToHostApp(_ action: FinderAction) {
@@ -222,7 +244,8 @@ final class FinderSync: FIFinderSync {
         openConfig.activates = false
         NSWorkspace.shared.open(actionURL, configuration: openConfig) { _, error in
             if let error {
-                NSLog("ChestDockFinderSync failed to dispatch action: %@", error.localizedDescription)
+                NSLog("ChestDockFinderSync open(configuration:) failed: %@, falling back to open(_:)", error.localizedDescription)
+                NSWorkspace.shared.open(actionURL)
             }
         }
     }
@@ -281,28 +304,6 @@ final class FinderSync: FIFinderSync {
         }
         copy.size = NSSize(width: 16, height: 16)
         return copy
-    }
-}
-
-private final class NewFileInvocation: NSObject {
-    let templateId: String
-    let directoryPath: String
-
-    init(templateId: String, directoryPath: String) {
-        self.templateId = templateId
-        self.directoryPath = directoryPath
-    }
-}
-
-private final class OpenWithInvocation: NSObject {
-    let appId: String
-    let targetPaths: [String]
-    let fallbackDirectoryPath: String?
-
-    init(appId: String, targetPaths: [String], fallbackDirectoryPath: String?) {
-        self.appId = appId
-        self.targetPaths = targetPaths
-        self.fallbackDirectoryPath = fallbackDirectoryPath
     }
 }
 

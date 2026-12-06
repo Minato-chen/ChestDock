@@ -1,6 +1,23 @@
 import AppKit
 import SwiftUI
 
+enum SettingsTab: Hashable {
+    case general
+    case categories
+    case layout
+    case shortcuts
+    case finder
+    case extensions
+    case about
+}
+
+@MainActor
+final class SettingsNavigationState: ObservableObject {
+    static let shared = SettingsNavigationState()
+    @Published var selectedTab: SettingsTab = .general
+    private init() {}
+}
+
 @MainActor
 final class SettingsWindowController {
     static let shared = SettingsWindowController()
@@ -9,7 +26,11 @@ final class SettingsWindowController {
 
     private init() {}
 
-    func showSettings() {
+    func showSettings(tab: SettingsTab? = nil) {
+        if let tab {
+            SettingsNavigationState.shared.selectedTab = tab
+        }
+
         // Unconditionally hide the floating bubble immediately so it never covers the Settings window
         BubblePanelController.shared.hide(forceEvenIfPinned: true)
 
@@ -25,8 +46,8 @@ final class SettingsWindowController {
         let newWindow = NSWindow(contentViewController: hostingController)
         newWindow.title = "ChestDock 设置"
         newWindow.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-        newWindow.setContentSize(NSSize(width: 680, height: 480))
-        newWindow.minSize = NSSize(width: 620, height: 440)
+        newWindow.setContentSize(NSSize(width: 700, height: 520))
+        newWindow.minSize = NSSize(width: 640, height: 460)
         newWindow.center()
         newWindow.isReleasedWhenClosed = false
 

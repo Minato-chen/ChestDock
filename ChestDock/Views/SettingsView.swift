@@ -3,43 +3,51 @@ import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @ObservedObject var store: ChestStore
+    @ObservedObject private var navigation = SettingsNavigationState.shared
 
     var body: some View {
-        TabView {
+        TabView(selection: $navigation.selectedTab) {
             GeneralSettingsTab(store: store)
                 .tabItem {
                     Label("通用", systemImage: "gearshape")
                 }
+                .tag(SettingsTab.general)
 
             CategoriesManagementTab(store: store)
                 .tabItem {
                     Label("分类与应用", systemImage: "square.grid.2x2")
                 }
+                .tag(SettingsTab.categories)
 
             LayoutAppearanceTab(store: store)
                 .tabItem {
                     Label("网格与外观", systemImage: "slider.horizontal.3")
                 }
+                .tag(SettingsTab.layout)
 
             ShortcutsSettingsTab(store: store)
                 .tabItem {
                     Label("快捷键", systemImage: "keyboard")
                 }
+                .tag(SettingsTab.shortcuts)
 
             FinderSettingsTab()
                 .tabItem {
                     Label("访达右键", systemImage: "folder.badge.plus")
                 }
+                .tag(SettingsTab.finder)
 
             ExtensionsAndPermissionsTab(store: store)
                 .tabItem {
                     Label("扩展与权限", systemImage: "lock.shield")
                 }
+                .tag(SettingsTab.extensions)
 
             AboutSettingsTab(store: store)
                 .tabItem {
                     Label("关于", systemImage: "info.circle")
                 }
+                .tag(SettingsTab.about)
         }
         .padding(16)
         .frame(minWidth: 700, minHeight: 500)
@@ -671,25 +679,29 @@ private struct AboutSettingsTab: View {
     @ObservedObject var store: ChestStore
     @ObservedObject var updater = UpdateChecker.shared
 
+    private var buildNumber: String {
+        Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+    }
+
     var body: some View {
-        VStack(spacing: 16) {
-            Spacer()
+        VStack(spacing: 14) {
+            Spacer(minLength: 8)
 
             if let img = NSImage(named: "AppIcon") {
                 Image(nsImage: img)
                     .resizable()
-                    .frame(width: 80, height: 80)
+                    .frame(width: 76, height: 76)
                     .shadow(radius: 6)
             } else {
                 Image(systemName: "square.grid.2x2.fill")
-                    .font(.system(size: 64))
+                    .font(.system(size: 60))
                     .foregroundStyle(Color.accentColor)
             }
 
             VStack(spacing: 4) {
                 Text("ChestDock")
                     .font(.system(size: 22, weight: .bold))
-                Text("版本 \(updater.currentVersion) (Build 1)")
+                Text("版本 \(updater.currentVersion) (Build \(buildNumber))")
                     .font(.system(size: 12))
                     .foregroundStyle(.secondary)
                 Text("专为 macOS 设计的轻量级 iOS 风格 Dock 应用抽屉")
@@ -714,28 +726,182 @@ private struct AboutSettingsTab: View {
                         Label("检查更新", systemImage: "arrow.triangle.2.circlepath")
                     }
                 }
-                .disabled(updater.isChecking)
+                .disabled(updater.isBusy)
             }
-            .padding(.top, 4)
+            .padding(.top, 2)
 
-            // Auto check update toggle moved into About tab
             Toggle("启动时在后台自动检查新版本", isOn: $store.config.autoCheckUpdates)
                 .font(.system(size: 12.5))
-                .padding(.top, 4)
 
-            if let msg = updater.checkMessage {
-                Text(msg)
-                    .font(.caption)
-                    .foregroundStyle(updater.hasUpdate ? Color.accentColor : Color.secondary)
-            }
+            updateStatusCard
+                .frame(maxWidth: 500)
 
-            Spacer()
+            Spacer(minLength: 8)
 
             Text("© 2026 Minato-chen. Released under the MIT License.")
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
-                .padding(.bottom, 8)
+                .padding(.bottom, 6)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    @ViewBuilder
+    private var updateStatusCard: some View {
+        switch updater.state {
+        case .idle:
+            EmptyView()
+
+        case .checking:
+            HStack(spacing: 8) {
+                ProgressView().controlSize(.small)
+                Text("正在检查最新版本...")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.top, 4)
+
+        case let .upToDate(version):
+            Label("当前已是最新版本 (v\(version))", systemImage: "checkmark.circle.fill")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .padding(.top, 4)
+
+        case let .updateAvailable(info):
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Label("发现新版本 v\(info.version)", systemImage: "arrow.down.circle.fill")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.accentColor)
+
+                    Spacer()
+
+                    if let asset = info.dmgAsset, asset.size > 0 {
+                        Text(formatBytes(asset.size))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                if !info.releaseNotes.isEmpty {
+                    ScrollView {
+                        Text(info.releaseNotes)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .frame(maxHeight: 96)
+                }
+
+                HStack(spacing: 10) {
+                    if info.dmgAsset != nil {
+                        Button {
+                            updater.downloadAndInstall(info)
+                        } label: {
+                            Label("立即下载并更新", systemImage: "arrow.down.to.line")
+                        }
+                        .buttonStyle(.borderedProminent)
+                    }
+
+                    Button("在 GitHub 查看") {
+                        NSWorkspace.shared.open(info.htmlURL)
+                    }
+                }
+            }
+            .padding(12)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color.primary.opacity(0.05))
+            )
+
+        case let .downloading(info, progress, received, total):
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("正在下载 ChestDock v\(info.version)...")
+                        .font(.system(size: 12.5, weight: .medium))
+                    Spacer()
+                    if total > 0 {
+                        Text("\(formatBytes(received)) / \(formatBytes(total)) (\(Int(progress * 100))%)")
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    } else {
+                        Text(formatBytes(received))
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                if total > 0 {
+                    ProgressView(value: progress, total: 1.0)
+                } else {
+                    ProgressView()
+                }
+
+                HStack {
+                    Spacer()
+                    Button("取消下载") {
+                        updater.cancelDownload()
+                    }
+                    .controlSize(.small)
+                }
+            }
+            .padding(12)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color.primary.opacity(0.05))
+            )
+
+        case let .installing(info, stage):
+            HStack(spacing: 10) {
+                ProgressView().controlSize(.small)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("正在安装 ChestDock v\(info.version)")
+                        .font(.system(size: 12.5, weight: .medium))
+                    Text(stage)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer()
+            }
+            .padding(12)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color.primary.opacity(0.05))
+            )
+
+        case let .failed(message, fallbackURL):
+            VStack(alignment: .leading, spacing: 8) {
+                Label(message, systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+
+                HStack(spacing: 10) {
+                    Button("重试") {
+                        if let release = updater.availableRelease {
+                            updater.downloadAndInstall(release)
+                        } else {
+                            updater.checkForUpdates(isUserInitiated: false)
+                        }
+                    }
+                    .controlSize(.small)
+
+                    if let url = fallbackURL {
+                        Button("前往 GitHub 手动下载") {
+                            NSWorkspace.shared.open(url)
+                        }
+                        .controlSize(.small)
+                    }
+                }
+            }
+            .padding(12)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color.orange.opacity(0.08))
+            )
+        }
+    }
+
+    private func formatBytes(_ bytes: Int64) -> String {
+        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
     }
 }
